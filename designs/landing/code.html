@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Autofaya Mail - Efficient Business Communication</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed-dim": "#a7cbe3",
+                      "tertiary-fixed": "#ffdbce",
+                      "on-secondary-fixed-variant": "#264b5e",
+                      "on-error": "#ffffff",
+                      "on-surface": "#181c1f",
+                      "outline-variant": "#c3c6d6",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#c0e5fd",
+                      "surface-container": "#eceef2",
+                      "on-background": "#181c1f",
+                      "error-container": "#ffdad6",
+                      "on-primary-container": "#ced9ff",
+                      "surface": "#f7f9fd",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed": "#370e00",
+                      "tertiary": "#802b00",
+                      "outline": "#737785",
+                      "inverse-surface": "#2d3134",
+                      "inverse-primary": "#b2c5ff",
+                      "primary-container": "#0b57d0",
+                      "tertiary-container": "#a83b00",
+                      "secondary": "#3f6377",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#ffb599",
+                      "surface-bright": "#f7f9fd",
+                      "surface-tint": "#0856cf",
+                      "surface-container-high": "#e6e8ec",
+                      "primary-fixed-dim": "#b2c5ff",
+                      "on-secondary-container": "#43677b",
+                      "surface-variant": "#e0e3e6",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-container": "#ffcfbe",
+                      "on-tertiary-fixed-variant": "#7f2b00",
+                      "on-primary": "#ffffff",
+                      "on-secondary-fixed": "#001e2c",
+                      "surface-container-low": "#f2f4f8",
+                      "surface-container-highest": "#e0e3e6",
+                      "background": "#f7f9fd",
+                      "secondary-fixed": "#c3e7ff",
+                      "on-primary-fixed-variant": "#0040a1",
+                      "surface-dim": "#d8dade",
+                      "on-primary-fixed": "#001847",
+                      "on-surface-variant": "#424654",
+                      "primary": "#0041a2",
+                      "inverse-on-surface": "#eff1f5",
+                      "primary-fixed": "#dae2ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "lg": "24px",
+                      "sm": "8px",
+                      "xl": "32px",
+                      "margin-desktop": "24px",
+                      "margin-mobile": "16px",
+                      "md": "16px",
+                      "xs": "4px",
+                      "base": "4px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "label-sm": [
+                              "Inter"
+                      ],
+                      "display-lg": [
+                              "Inter"
+                      ],
+                      "title-sm": [
+                              "Inter"
+                      ],
+                      "label-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "22px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-sm": [
+                              "11px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.5px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "36px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "title-sm": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-lg": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "letterSpacing": "0.1px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+<!-- TopNavBar (Shared Component) -->
+<nav class="sticky top-0 z-50 w-full border-b border-[#E0E2E0] dark:border-slate-800 bg-[#F6F8FC] dark:bg-slate-950 font-['Inter'] antialiased">
+<div class="flex justify-between items-center h-16 w-full px-6 md:px-12 max-w-7xl mx-auto">
+<div class="text-xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0B57D0]" style="font-variation-settings: 'FILL' 1;">mail</span>
+                Autofaya Mail
+            </div>
+<div class="hidden md:flex gap-2 items-center">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 px-4 py-2 rounded-lg font-label-lg" href="#">Features</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 px-4 py-2 rounded-lg font-label-lg" href="#">Solutions</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 px-4 py-2 rounded-lg font-label-lg" href="#">Pricing</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all duration-200 px-4 py-2 rounded-lg font-label-lg" href="#">About</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-[#0B57D0] dark:text-blue-400 font-label-lg hover:underline hidden sm:block text-sm font-medium" href="#">Sign In</a>
+<button class="bg-[#0B57D0] text-white px-5 py-2 rounded-full font-label-lg font-medium hover:opacity-80 active:scale-95 transition-all duration-200 shadow-sm">Get Started</button>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center w-full relative overflow-hidden">
+<!-- Ambient Background Glow -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-secondary-container opacity-30 blur-3xl -z-10 pointer-events-none"></div>
+<div class="absolute top-[20%] right-[-5%] w-[40%] h-[40%] rounded-full bg-primary-fixed opacity-20 blur-3xl -z-10 pointer-events-none"></div>
+<!-- Hero Section -->
+<section class="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-16 md:pt-32 md:pb-24 flex flex-col items-center text-center relative">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm mb-8 border border-surface-variant">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+                Introducing Autofaya Mail 2.0
+            </div>
+<h1 class="font-display-lg text-display-lg text-on-surface max-w-4xl mb-6 tracking-tight lg:text-[48px] lg:leading-[56px] font-bold">
+                The future of efficient <br class="hidden md:block"/>
+<span class="text-primary">business communication</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mb-10 text-base md:text-lg">
+                Streamline your inbox, automate scheduling, and collaborate seamlessly. Designed for teams who value clarity, speed, and uncompromising security.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+<button class="bg-primary text-on-primary px-8 py-3.5 rounded-full font-label-lg font-medium hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center justify-center gap-2">
+                    Get Started
+                    <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<button class="bg-surface text-primary border border-outline-variant px-8 py-3.5 rounded-full font-label-lg font-medium hover:bg-surface-container-low transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+                    Watch Demo
+                </button>
+</div>
+<!-- Hero Bento Preview -->
+<div class="mt-20 w-full grid grid-cols-1 md:grid-cols-12 gap-4 auto-rows-[240px] md:auto-rows-[320px]">
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl border border-surface-variant shadow-[0_8px_30px_rgb(0,0,0,0.04)] overflow-hidden relative flex flex-col">
+<div class="h-12 border-b border-surface-variant flex items-center px-4 gap-2 bg-surface-container-low/50 backdrop-blur-sm">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-outline-variant/50"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant/50"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant/50"></div>
+</div>
+<div class="ml-4 h-6 w-48 bg-surface-variant/50 rounded-md"></div>
+</div>
+<div class="flex-grow p-6 bg-cover bg-center relative" data-alt="clean modern dashboard interface showing data visualization and email lists in soft blue and white tones" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCGrru2RHvibMONBO38nTXP6IWVEtoThDdJsHv9oM93JNohbNNFXjZkHYSIU91KXIE3uWa9b82lIcqYN-9Hbm1SVomd0alCTSCMUtBxS4ODxSMkBW7CciIh0KxZpom6Oz2-UHNhh0y5JYmJRjYVFjaK5vjCHZWpUKsYtZ8DD5gDs3qkt3Vxiyiljq0mQaxd7UuuJGZvKinqQ9mDlteG4okO4C2ghNHpOEqboRGNro_M0Uf65EV5L7-SOXfTpqrDARxrjyTUmnm6Q2s');">
+<div class="absolute inset-0 bg-white/60 backdrop-blur-[2px]"></div>
+<div class="relative z-10 glass-panel rounded-lg p-4 max-w-sm shadow-sm">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[16px]">smart_toy</span>
+</div>
+<span class="font-title-sm text-title-sm text-on-surface">AI Smart Sorting</span>
+</div>
+<div class="h-2 w-full bg-surface-variant rounded-full mb-2"></div>
+<div class="h-2 w-3/4 bg-surface-variant rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="md:col-span-4 bg-primary-container rounded-xl border border-primary-fixed p-8 flex flex-col justify-end relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full translate-x-1/2 -translate-y-1/2"></div>
+<span class="material-symbols-outlined text-[48px] text-white mb-4" style="font-variation-settings: 'FILL' 1;">schedule</span>
+<h3 class="font-headline-md text-headline-md text-white mb-2">Smart Scheduling</h3>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim">Automate your meetings directly from your inbox.</p>
+</div>
+</div>
+</section>
+<!-- Social Proof -->
+<section class="w-full py-12 border-y border-surface-variant bg-surface-container-lowest">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<p class="text-center font-label-sm text-label-sm text-outline uppercase tracking-wider mb-8">Trusted by innovative teams worldwide</p>
+<div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<!-- Placeholder Logos -->
+<div class="font-display-lg text-xl font-bold flex items-center gap-1"><span class="material-symbols-outlined">api</span> Acme Corp</div>
+<div class="font-display-lg text-xl font-bold flex items-center gap-1"><span class="material-symbols-outlined">cloud</span> Globex</div>
+<div class="font-display-lg text-xl font-bold flex items-center gap-1"><span class="material-symbols-outlined">bolt</span> Soylent</div>
+<div class="font-display-lg text-xl font-bold flex items-center gap-1"><span class="material-symbols-outlined">eco</span> Initech</div>
+<div class="font-display-lg text-xl font-bold flex items-center gap-1 hidden sm:flex"><span class="material-symbols-outlined">diamond</span> Umbrella</div>
+</div>
+</div>
+</section>
+<!-- Features Section (Bento Grid) -->
+<section class="w-full max-w-7xl mx-auto px-6 md:px-12 py-24">
+<div class="text-center mb-16">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-4">Everything you need to work faster</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl mx-auto">Built on a foundation of speed and reliability, Autofaya Mail provides the tools you need to manage communication at scale.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[minmax(250px,auto)]">
+<!-- Feature 1: Security -->
+<div class="md:col-span-1 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 flex flex-col hover:border-outline-variant transition-colors shadow-sm relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-surface to-surface-container-low opacity-50 z-0"></div>
+<div class="relative z-10 flex-grow">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+</div>
+<h3 class="font-title-sm text-title-sm text-on-surface mb-3">Enterprise Security</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">End-to-end encryption and advanced threat protection keep your company data secure, compliant, and private.</p>
+</div>
+</div>
+<!-- Feature 2: Scheduled Emails (AI) -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 flex flex-col md:flex-row gap-8 hover:border-outline-variant transition-colors shadow-sm relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-secondary-container opacity-20 rounded-full blur-3xl -z-10 group-hover:opacity-40 transition-opacity"></div>
+<div class="relative z-10 flex-1 flex flex-col justify-center">
+<div class="inline-flex items-center gap-1.5 text-primary font-label-sm mb-4">
+<span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+                            AI-Powered
+                        </div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Intelligent Scheduling</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed mb-6">Our AI analyzes your communication patterns to suggest the optimal time to send emails for maximum open rates, completely hands-free.</p>
+<a class="font-label-lg text-label-lg text-primary flex items-center gap-1 hover:underline w-fit" href="#">
+                            Explore Scheduling
+                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="flex-1 bg-surface border border-surface-variant rounded-lg p-4 relative shadow-inner flex items-center justify-center">
+<!-- Abstract representation of scheduled emails -->
+<div class="w-full space-y-3">
+<div class="h-10 w-full bg-white rounded shadow-sm border border-surface-variant flex items-center px-3 gap-3">
+<span class="material-symbols-outlined text-outline text-[16px]">mail</span>
+<div class="h-2 w-1/3 bg-surface-variant rounded"></div>
+<div class="ml-auto text-xs text-primary bg-primary-container/20 px-2 py-0.5 rounded">Tomorrow, 9 AM</div>
+</div>
+<div class="h-10 w-full bg-white rounded shadow-sm border border-surface-variant flex items-center px-3 gap-3 opacity-70">
+<span class="material-symbols-outlined text-outline text-[16px]">mail</span>
+<div class="h-2 w-1/2 bg-surface-variant rounded"></div>
+<div class="ml-auto text-xs text-outline bg-surface-variant/50 px-2 py-0.5 rounded">Friday, 2 PM</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Feature 3: Collaboration -->
+<div class="md:col-span-3 bg-surface-container-lowest rounded-xl border border-surface-variant p-8 flex flex-col md:flex-row items-center gap-12 hover:border-outline-variant transition-colors shadow-sm">
+<div class="flex-1 order-2 md:order-1">
+<div class="grid grid-cols-2 gap-4">
+<div class="glass-panel p-4 rounded-lg flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-container text-white flex items-center justify-center text-xs font-bold">JD</div>
+<div class="font-label-sm text-label-sm text-on-surface">John Doe added a comment</div>
+</div>
+<div class="glass-panel p-4 rounded-lg flex items-center gap-3 translate-y-4">
+<div class="w-8 h-8 rounded-full bg-secondary text-white flex items-center justify-center text-xs font-bold">AS</div>
+<div class="font-label-sm text-label-sm text-on-surface">Assigned to Alice</div>
+</div>
+<div class="glass-panel p-4 rounded-lg flex items-center gap-3 col-span-2">
+<span class="material-symbols-outlined text-primary">forum</span>
+<div class="font-label-sm text-label-sm text-on-surface">Discussing draft: Q3 Report Update</div>
+</div>
+</div>
+</div>
+<div class="flex-1 order-1 md:order-2">
+<div class="w-12 h-12 rounded-lg bg-surface-container flex items-center justify-center mb-6 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-3">Seamless Collaboration</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Turn emails into actionable tasks. Mention teammates, share drafts securely, and resolve threads without ever leaving your inbox.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA Section -->
+<section class="w-full bg-surface-container-low border-y border-surface-variant py-20 relative overflow-hidden">
+<!-- Decorative elements -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary-fixed opacity-30 rounded-full blur-[100px] pointer-events-none"></div>
+<div class="max-w-3xl mx-auto px-6 text-center relative z-10">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-6 font-bold">Ready to transform your inbox?</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10">Join thousands of professionals who have reclaimed their time with Autofaya Mail. Start your 14-day free trial today, no credit card required.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4 w-full sm:w-auto">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-lg font-medium hover:bg-on-primary-fixed-variant transition-colors shadow-md flex items-center justify-center gap-2">
+                        Sign up for a free trial
+                        <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<p class="font-label-sm text-label-sm text-outline mt-6">Free 14-day trial • Cancel anytime • Easy setup</p>
+</div>
+</section>
+</main>
+<!-- Footer (Shared Component) -->
+<footer class="w-full bg-white dark:bg-slate-900 border-t border-[#E0E2E0] dark:border-slate-800 text-sm font-['Inter'] mt-auto">
+<div class="w-full py-12 px-6 md:px-12 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col items-center md:items-start gap-2">
+<div class="text-lg font-semibold text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[#0B57D0]" style="font-variation-settings: 'FILL' 1;">mail</span>
+                    Autofaya Mail
+                </div>
+<div class="text-slate-500 dark:text-slate-400">© 2024 Autofaya Mail. All rights reserved.</div>
+</div>
+<div class="flex flex-wrap justify-center gap-6 md:gap-8">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:underline transition-all" href="#">Contact Us</a>
+</div>
+<div class="text-slate-400 text-xs mt-4 md:mt-0 opacity-70">
+<a class="hover:underline transition-all hover:text-slate-700" href="#">made by autofaya.com</a>
+</div>
+</div>
+</footer>
+</body></html>
