@@ -95,12 +95,21 @@ export default function Register() {
                                     />
 
                                     <FloatingField
+                                        id="organization_name"
+                                        name="organization_name"
+                                        label="Organization name"
+                                        autoComplete="organization"
+                                        tabIndex={2}
+                                        error={errors.organization_name}
+                                    />
+
+                                    <FloatingField
                                         id="email"
                                         name="email"
-                                        label="Business email"
+                                        label="Email address"
                                         type="email"
                                         autoComplete="email"
-                                        tabIndex={2}
+                                        tabIndex={3}
                                         error={errors.email}
                                     />
 
@@ -110,7 +119,7 @@ export default function Register() {
                                         label="Create a password"
                                         type="password"
                                         autoComplete="new-password"
-                                        tabIndex={3}
+                                        tabIndex={4}
                                         error={errors.password}
                                     />
 
@@ -120,7 +129,7 @@ export default function Register() {
                                         label="Confirm your password"
                                         type="password"
                                         autoComplete="new-password"
-                                        tabIndex={4}
+                                        tabIndex={5}
                                         error={errors.password_confirmation}
                                     />
                                 </div>
@@ -129,7 +138,7 @@ export default function Register() {
                                     <Link
                                         href={login()}
                                         className="text-sm leading-5 font-medium text-[#0041a2] transition-colors hover:text-[#0040a1]"
-                                        tabIndex={6}
+                                        tabIndex={7}
                                     >
                                         Sign in instead
                                     </Link>
@@ -137,7 +146,7 @@ export default function Register() {
                                     <button
                                         type="submit"
                                         className="inline-flex items-center justify-center gap-2 rounded-full bg-[#0041a2] px-6 py-4 text-sm leading-5 font-medium text-white shadow-sm transition-colors hover:bg-[#0040a1] active:scale-95 disabled:cursor-not-allowed disabled:opacity-70"
-                                        tabIndex={5}
+                                        tabIndex={6}
                                         disabled={processing}
                                         data-test="register-user-button"
                                     >

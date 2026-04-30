@@ -3,6 +3,8 @@
 namespace App\Providers;
 
 use Carbon\CarbonImmutable;
+use Illuminate\Auth\Notifications\VerifyEmail;
+use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\ServiceProvider;
@@ -24,6 +26,7 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureEmailVerificationNotification();
     }
 
     /**
@@ -46,5 +49,24 @@ class AppServiceProvider extends ServiceProvider
                 ->uncompromised()
             : null,
         );
+    }
+
+    /**
+     * Configure the branded email users receive when verifying their account.
+     */
+    protected function configureEmailVerificationNotification(): void
+    {
+        VerifyEmail::toMailUsing(function (object $notifiable, string $url): MailMessage {
+            return (new MailMessage)
+                ->subject('Verify your Autofaya Mail email address')
+                ->view(
+                    ['emails.auth.verify-email', 'emails.auth.verify-email-text'],
+                    [
+                        'user' => $notifiable,
+                        'url' => $url,
+                        'organizationName' => $notifiable->organization?->name,
+                    ],
+                );
+        });
     }
 }

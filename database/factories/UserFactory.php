@@ -2,6 +2,8 @@
 
 namespace Database\Factories;
 
+use App\Enums\UserRole;
+use App\Models\Organization;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -26,6 +28,8 @@ class UserFactory extends Factory
     {
         return [
             'name' => fake()->name(),
+            'organization_id' => null,
+            'role' => UserRole::OrganizationUser,
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
             'password' => static::$password ??= Hash::make('password'),
@@ -43,6 +47,39 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'email_verified_at' => null,
+        ]);
+    }
+
+    /**
+     * Indicate that the user is a platform administrator.
+     */
+    public function platformAdmin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'organization_id' => null,
+            'role' => UserRole::PlatformAdmin,
+        ]);
+    }
+
+    /**
+     * Indicate that the user manages an organization.
+     */
+    public function organizationAdmin(?Organization $organization = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'organization_id' => $organization?->id ?? Organization::factory(),
+            'role' => UserRole::OrganizationAdmin,
+        ]);
+    }
+
+    /**
+     * Indicate that the user belongs to an organization.
+     */
+    public function organizationUser(?Organization $organization = null): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'organization_id' => $organization?->id ?? Organization::factory(),
+            'role' => UserRole::OrganizationUser,
         ]);
     }
 
